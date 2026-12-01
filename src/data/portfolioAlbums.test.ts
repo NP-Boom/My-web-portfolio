@@ -146,24 +146,33 @@ test('infographic album starts from item 5 onward followed by items 1 to 4 with 
   }
 });
 
-test('catalog-menu album leads with the 2 newly added mockups followed by existing items 1..13', () => {
+test('catalog-menu album places new Leaflet mockup at #3 and moves former #3 (catalog-menu-1) to #5 among all 16 items', () => {
   const catalogAlbum = PORTFOLIO_ALBUMS.find((album) => album.id === 'catalog-menu');
   assert.ok(catalogAlbum, 'catalog-menu album must exist');
-  assert.equal(catalogAlbum.items.length, 15);
+  assert.equal(catalogAlbum.items.length, 16);
 
   const uniqueIds = new Set(catalogAlbum.items.map((item) => item.id));
-  assert.equal(uniqueIds.size, 15);
+  assert.equal(uniqueIds.size, 16);
 
-  // 2 newly uploaded mockups appear first (indices 0..1)
+  // First 2 newly uploaded mockups remain at #1..#2 (indices 0..1)
   assert.equal(catalogAlbum.items[0].id, 'catalog-menu-14');
   assert.equal(catalogAlbum.items[0].image, '/assets/aistudio/magnific_mock-up-proposal-book_EbWHWATuuO_d24b2849.png');
   assert.equal(catalogAlbum.items[1].id, 'catalog-menu-15');
   assert.equal(catalogAlbum.items[1].image, '/assets/aistudio/magnific_mock-up-brochure_lJmwfWegv9_31b2bf44.png');
 
-  // Existing items 1..13 follow (indices 2..14)
-  assert.equal(catalogAlbum.items[2].id, 'catalog-menu-1');
-  assert.equal(catalogAlbum.items[2].fileName, '11.jpg');
-  assert.equal(catalogAlbum.items[14].id, 'catalog-menu-13');
+  // Newly added Leaflet mockup is #3 (index 2)
+  assert.equal(catalogAlbum.items[2].id, 'catalog-menu-16');
+  assert.equal(catalogAlbum.items[2].image, '/assets/aistudio/magnific_mock-up-leaflet_79QNt8pJAL_7857c4d4.png');
+
+  // #4 (index 3) is catalog-menu-2 and #5 (index 4) is former #3 (catalog-menu-1)
+  assert.equal(catalogAlbum.items[3].id, 'catalog-menu-2');
+  assert.equal(catalogAlbum.items[3].fileName, '31.jpg');
+  assert.equal(catalogAlbum.items[4].id, 'catalog-menu-1');
+  assert.equal(catalogAlbum.items[4].fileName, '11.jpg');
+
+  // Existing items 3..13 follow (indices 5..15)
+  assert.equal(catalogAlbum.items[5].id, 'catalog-menu-3');
+  assert.equal(catalogAlbum.items[15].id, 'catalog-menu-13');
 
   // Verify every local asset exists on disk
   for (const item of catalogAlbum.items) {
@@ -175,24 +184,28 @@ test('catalog-menu album leads with the 2 newly added mockups followed by existi
   }
 });
 
-test('rollup-billboard album leads with the 2 newly added mockups followed by existing items 1..6', () => {
+test('rollup-billboard album leads with the new Roll-up mockup at #1 followed by existing mockups and items 1..6', () => {
   const rollupAlbum = PORTFOLIO_ALBUMS.find((album) => album.id === 'rollup-billboard');
   assert.ok(rollupAlbum, 'rollup-billboard album must exist');
-  assert.equal(rollupAlbum.items.length, 8);
+  assert.equal(rollupAlbum.items.length, 9);
 
   const uniqueIds = new Set(rollupAlbum.items.map((item) => item.id));
-  assert.equal(uniqueIds.size, 8);
+  assert.equal(uniqueIds.size, 9);
 
-  // 2 newly uploaded mockups appear first (indices 0..1)
-  assert.equal(rollupAlbum.items[0].id, 'rollup-billboard-7');
-  assert.equal(rollupAlbum.items[0].image, '/assets/aistudio/magnific_mock-up-back-drop-299264-cm_8a3hRY9IrU_1d200d22.png');
-  assert.equal(rollupAlbum.items[1].id, 'rollup-billboard-8');
-  assert.equal(rollupAlbum.items[1].image, '/assets/aistudio/magnific_mock-up-poster-2_IfRvWoUtvE_25458d59.png');
+  // Newly uploaded Roll-up mockup appears at #1 (index 0)
+  assert.equal(rollupAlbum.items[0].id, 'rollup-billboard-9');
+  assert.equal(rollupAlbum.items[0].image, '/assets/aistudio/magnific_mock-up-roll-up_IfACPUutvE_823d656d.png');
 
-  // Existing items 1..6 follow (indices 2..7)
-  assert.equal(rollupAlbum.items[2].id, 'rollup-billboard-1');
-  assert.equal(rollupAlbum.items[2].fileName, '1.01.jpg');
-  assert.equal(rollupAlbum.items[7].id, 'rollup-billboard-6');
+  // Previous top 2 mockups shift to #2..#3 (indices 1..2)
+  assert.equal(rollupAlbum.items[1].id, 'rollup-billboard-7');
+  assert.equal(rollupAlbum.items[1].image, '/assets/aistudio/magnific_mock-up-back-drop-299264-cm_8a3hRY9IrU_1d200d22.png');
+  assert.equal(rollupAlbum.items[2].id, 'rollup-billboard-8');
+  assert.equal(rollupAlbum.items[2].image, '/assets/aistudio/magnific_mock-up-poster-2_IfRvWoUtvE_25458d59.png');
+
+  // Existing items 1..6 follow (indices 3..8)
+  assert.equal(rollupAlbum.items[3].id, 'rollup-billboard-1');
+  assert.equal(rollupAlbum.items[3].fileName, '1.01.jpg');
+  assert.equal(rollupAlbum.items[8].id, 'rollup-billboard-6');
 
   // Verify newly added local assets exist on disk and existing items have valid CDN fallbacks
   for (const item of rollupAlbum.items) {

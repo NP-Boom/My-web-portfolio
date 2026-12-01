@@ -1434,14 +1434,19 @@ export const PORTFOLIO_ALBUMS: PortfolioAlbum[] = [
         "albumName": "Catalog : Menu"
       },
       {
-        "id": "catalog-menu-1",
-        "driveId": "1S-s3IRjcva9zHqA2nefdAGTE_90MUZ6T",
-        "fileName": "11.jpg",
-        "image": "/portfolio_all/Catalog_Menu/01_11.jpg",
-        "cdnFallback": "https://lh3.googleusercontent.com/d/1S-s3IRjcva9zHqA2nefdAGTE_90MUZ6T",
-        "driveUrl": "https://drive.google.com/file/d/1S-s3IRjcva9zHqA2nefdAGTE_90MUZ6T/view?usp=sharing",
+        "id": "catalog-menu-16",
+        "driveId": "",
+        "fileName": "magnific_mock-up-leaflet_79QNt8pJAL_7857c4d4.png",
+        "image": "/assets/aistudio/magnific_mock-up-leaflet_79QNt8pJAL_7857c4d4.png",
+        "cdnFallback": "/assets/aistudio/magnific_mock-up-leaflet_79QNt8pJAL_7857c4d4.png",
+        "driveUrl": "",
         "albumId": "catalog-menu",
-        "albumName": "Catalog : Menu"
+        "albumName": "Catalog : Menu",
+        "titleTh": "The Salerno Center — แผ่นพับพับสามตอนและบูธประชาสัมพันธ์",
+        "titleEn": "The Salerno Center — Trifold Leaflet & Exhibition Stand",
+        "descriptionTh": "ออกแบบแผ่นพับพับสามตอนสำหรับบูธนิทรรศการทางการแพทย์ จัดวางโครงสร้างข้อมูลและการสัมภาษณ์สื่ออย่างเป็นระบบ",
+        "descriptionEn": "Medical exhibition trifold leaflet and acrylic stand display designed with clean editorial structure.",
+        "client": "The Salerno Center"
       },
       {
         "id": "catalog-menu-2",
@@ -1450,6 +1455,16 @@ export const PORTFOLIO_ALBUMS: PortfolioAlbum[] = [
         "image": "/portfolio_all/Catalog_Menu/02_31.jpg",
         "cdnFallback": "https://lh3.googleusercontent.com/d/1fwYCDHQ5NEyWOoupezbRRM3zMzG6TVKF",
         "driveUrl": "https://drive.google.com/file/d/1fwYCDHQ5NEyWOoupezbRRM3zMzG6TVKF/view?usp=sharing",
+        "albumId": "catalog-menu",
+        "albumName": "Catalog : Menu"
+      },
+      {
+        "id": "catalog-menu-1",
+        "driveId": "1S-s3IRjcva9zHqA2nefdAGTE_90MUZ6T",
+        "fileName": "11.jpg",
+        "image": "/portfolio_all/Catalog_Menu/01_11.jpg",
+        "cdnFallback": "https://lh3.googleusercontent.com/d/1S-s3IRjcva9zHqA2nefdAGTE_90MUZ6T",
+        "driveUrl": "https://drive.google.com/file/d/1S-s3IRjcva9zHqA2nefdAGTE_90MUZ6T/view?usp=sharing",
         "albumId": "catalog-menu",
         "albumName": "Catalog : Menu"
       },
@@ -1577,6 +1592,21 @@ export const PORTFOLIO_ALBUMS: PortfolioAlbum[] = [
     "badgeEn": "Signage",
     "folderDriveUrl": "https://drive.google.com/drive/folders/1onemgIGmpsE493PXYLGc9fJ10FB-KgOm?usp=sharing",
     "items": [
+      {
+        "id": "rollup-billboard-9",
+        "driveId": "",
+        "fileName": "magnific_mock-up-roll-up_IfACPUutvE_823d656d.png",
+        "image": "/assets/aistudio/magnific_mock-up-roll-up_IfACPUutvE_823d656d.png",
+        "cdnFallback": "/assets/aistudio/magnific_mock-up-roll-up_IfACPUutvE_823d656d.png",
+        "driveUrl": "",
+        "albumId": "rollup-billboard",
+        "albumName": "Roll up / Vinyl / Billboard",
+        "titleTh": "The Salerno Center — ป้าย Roll-up ออกบูธนิทรรศการ",
+        "titleEn": "The Salerno Center — Exhibition Roll-up Stand Pair",
+        "descriptionTh": "ออกแบบชุดป้าย Roll-up ขนาดใหญ่สำหรับออกบูธการแพทย์และการฝึกอบรม โทนสีทอง-ขาว-ดำ ดูน่าเชื่อถือและอ่านง่ายจากระยะไกล",
+        "descriptionEn": "Dual exhibition roll-up banners showcasing nutritional formulas and clinical training programs.",
+        "client": "The Salerno Center"
+      },
       {
         "id": "rollup-billboard-7",
         "driveId": "",
