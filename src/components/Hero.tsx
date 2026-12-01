@@ -35,7 +35,7 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, lang }) => {
             </div>
 
             {/* Name & Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-2 drop-shadow-[0_4px_20px_rgba(2,6,23,0.9)]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[50px] xl:text-[58px] font-extrabold text-white tracking-tight leading-[1.15] mb-2 drop-shadow-[0_4px_20px_rgba(2,6,23,0.9)]">
               {RESUME_DATA.nameEn} (Boom)
             </h1>
             <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-300 via-cyan-200 to-indigo-200 bg-clip-text text-transparent mb-7 drop-shadow-[0_2px_16px_rgba(2,6,23,0.85)]">
@@ -72,56 +72,73 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, lang }) => {
             </div>
           </div>
 
-          {/* Right Column: Hero Portrait */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
-            <div className="relative w-72 sm:w-84 md:w-96 group">
-              {/* Ambient Glows */}
-              <div className="absolute -inset-4 bg-gradient-to-tr from-blue-700/35 via-indigo-600/20 to-amber-400/18 rounded-3xl blur-2xl group-hover:blur-3xl transition-all opacity-85" />
+          {/* Right Column: Frameless Dicut Hero Portrait layered on Background */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end relative lg:-mb-16">
+            <div className="relative w-full max-w-[430px] sm:max-w-[500px] lg:max-w-none lg:w-[570px] xl:w-[650px] lg:-ml-12 lg:-mr-6 xl:-ml-14 xl:-mr-10 lg:-mt-6 flex flex-col items-center">
+              {/* Subtle soft radial backlight behind cutout silhouette (no box/frame) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[10%] left-1/2 -translate-x-1/2 w-[78%] h-[70%] rounded-full bg-gradient-to-tr from-blue-600/25 via-indigo-500/15 to-amber-400/15 blur-3xl"
+              />
 
-              {/* Main Card */}
-              <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#0b1730]/90 to-[#060d1d]/95 border border-blue-400/20 p-3 shadow-2xl backdrop-blur-sm">
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#060e20] ring-1 ring-amber-200/15">
-                  <img
-                    src={RESUME_DATA.avatar}
-                    alt={RESUME_DATA.nameEn}
-                    className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                  />
-                  {/* Subtle bottom gradient on image */}
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#040a18] via-[#040a18]/55 to-transparent" />
+              {/* Dicut portrait directly on background with smooth bottom transparency fade */}
+              <div className="relative w-full pb-2 lg:pb-6">
+                <img
+                  src={RESUME_DATA.avatar}
+                  alt={RESUME_DATA.nameEn}
+                  className="relative z-10 w-full h-auto block object-contain select-none drop-shadow-[0_18px_40px_rgba(2,6,23,0.75)]"
+                  style={{
+                    maskImage:
+                      'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 64%, rgba(0,0,0,0.5) 81%, rgba(0,0,0,0) 97%)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 64%, rgba(0,0,0,0.5) 81%, rgba(0,0,0,0) 97%)',
+                  }}
+                />
 
-                  {/* Overlay Tag inside card */}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
+                {/* Existing overlay texts & badges anchored cleanly in the lower fade zone */}
+                <div className="relative z-20 -mt-24 sm:-mt-28 lg:-mt-32 px-2 sm:px-6 lg:px-8 space-y-2.5">
+                  {/* Name, role & availability */}
+                  <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <p className="font-bold text-sm text-white drop-shadow">{RESUME_DATA.name}</p>
-                      <p className="text-cyan-300 font-medium text-xs">บูม · Graphic Designer</p>
+                      <p className="font-bold text-base sm:text-lg text-white drop-shadow-[0_2px_10px_rgba(2,6,23,0.95)]">
+                        {RESUME_DATA.name}
+                      </p>
+                      <p className="text-cyan-300 font-semibold text-xs sm:text-sm drop-shadow-[0_2px_8px_rgba(2,6,23,0.95)]">
+                        บูม · Graphic Designer
+                      </p>
                     </div>
-                    <div className="flex items-center gap-1 bg-blue-600/80 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-semibold border border-white/20">
+                    <div className="inline-flex items-center gap-1 bg-blue-600/85 backdrop-blur-md px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-white border border-white/20 shadow-lg shadow-blue-950/50">
                       <span>Freelance & Full-time</span>
                     </div>
                   </div>
-                </div>
 
-                {/* Floating skill badge Ps / Ai */}
-                <div className="mt-3 grid grid-cols-2 gap-2 text-center text-xs">
-                  <div className="py-2 px-3 rounded-xl bg-blue-950/60 border border-blue-500/30 flex items-center justify-center gap-2">
-                    <span className="font-extrabold text-blue-400 font-mono text-sm">Ps</span>
-                    <span className="text-slate-300 font-medium">Photoshop</span>
-                  </div>
-                  <div className="py-2 px-3 rounded-xl bg-amber-950/40 border border-amber-500/30 flex items-center justify-center gap-2">
-                    <span className="font-extrabold text-amber-400 font-mono text-sm">Ai</span>
-                    <span className="text-slate-300 font-medium">Illustrator</span>
-                  </div>
-                </div>
-              </div>
+                  {/* Feature badge + Ps / Ai pills arranged without overlap */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-0.5">
+                    <div className="bg-[#091224]/88 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5 flex-1">
+                      <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] text-slate-300 font-medium leading-tight">
+                          ผลงานคุณภาพระดับมืออาชีพ
+                        </p>
+                        <p className="text-xs sm:text-sm font-extrabold text-white leading-tight">
+                          Creative & Commercial
+                        </p>
+                      </div>
+                    </div>
 
-              {/* Floating Quick Feature Badge */}
-              <div className="absolute -bottom-6 -left-6 sm:-left-8 bg-[#0d1629]/95 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-xl flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">ผลงานคุณภาพระดับมืออาชีพ</p>
-                  <p className="text-sm font-extrabold text-white">Creative & Commercial</p>
+                    <div className="grid grid-cols-2 gap-2 text-center text-xs shrink-0">
+                      <div className="py-2 px-3 rounded-xl bg-[#071124]/88 backdrop-blur-md border border-blue-500/35 flex items-center justify-center gap-1.5 shadow-lg">
+                        <span className="font-extrabold text-blue-400 font-mono text-sm">Ps</span>
+                        <span className="text-slate-200 font-medium">Photoshop</span>
+                      </div>
+                      <div className="py-2 px-3 rounded-xl bg-[#181108]/88 backdrop-blur-md border border-amber-500/35 flex items-center justify-center gap-1.5 shadow-lg">
+                        <span className="font-extrabold text-amber-400 font-mono text-sm">Ai</span>
+                        <span className="text-slate-200 font-medium">Illustrator</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
