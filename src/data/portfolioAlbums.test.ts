@@ -283,3 +283,27 @@ test('ads-fashion album appears immediately after promotion with exact Thai titl
     assert.ok(stat.size > 1000, `Image file too small/corrupt: ${relativePath}`);
   }
 });
+
+test('mutelu album includes the newly added Ruenmon Lanna ritual ad collage (mutelu-new-5)', () => {
+  const muteluAlbum = PORTFOLIO_ALBUMS.find((album) => album.id === 'mutelu');
+  assert.ok(muteluAlbum, 'mutelu album must exist');
+  assert.equal(muteluAlbum.titleTh, 'ภาพแอดสายมู');
+  assert.equal(muteluAlbum.items.length, 7);
+
+  const uniqueIds = new Set(muteluAlbum.items.map((item) => item.id));
+  assert.equal(uniqueIds.size, 7);
+
+  const addedItem = muteluAlbum.items.find((item) => item.id === 'mutelu-new-5');
+  assert.ok(addedItem, 'mutelu-new-5 must exist in mutelu album');
+  assert.equal(addedItem.image, '/assets/aistudio/SendTo_82775c23.jpeg');
+
+  for (const item of muteluAlbum.items) {
+    if (item.image.startsWith('/assets/aistudio/')) {
+      const relativePath = item.image.replace(/^\//, '');
+      const fullPath = path.resolve(process.cwd(), 'public', relativePath);
+      assert.ok(fs.existsSync(fullPath), `Missing local image file: ${relativePath}`);
+      const stat = fs.statSync(fullPath);
+      assert.ok(stat.size > 1000, `Image file too small/corrupt: ${relativePath}`);
+    }
+  }
+});

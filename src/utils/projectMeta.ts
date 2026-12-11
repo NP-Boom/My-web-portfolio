@@ -47,6 +47,13 @@ const CUSTOM_META_BY_ID: Record<string, CustomItemMeta> = {
     descriptionTh: 'ภาพแบนเนอร์ประชาสัมพันธ์พิธีทำบุญและชุดสังฆทาน จัดวางข้อมูลครบถ้วนชัดเจน',
     descriptionEn: 'Structured promotional visual for merit-making rituals and blessing sets.',
     tag: 'บ้านมนต์ดวงเศรษฐี'
+  },
+  'mutelu-new-5': {
+    titleTh: 'เรือนมนต์ล้านนา — ชุดภาพแอดพิธีและตะกรุดผูกรัก',
+    titleEn: 'Ruenmon Lanna — Ritual & Love Amulet Ad Set',
+    descriptionTh: 'ชุดภาพโฆษณา Facebook Ads สายมู ครบทั้งพิธีเรียกกลับ ตะกรุดผูกรัก พิธีทวงคืน และเรียกจิตศาสตร์พม่า',
+    descriptionEn: 'Complete spiritual Facebook Ads collection featuring Lanna rituals, love takrut amulets, and promotional pricing tiers.',
+    tag: 'เรือนมนต์ล้านนา'
   }
 };
 
