@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Mail, FileDown, CheckCircle2, Sparkles, FolderOpen } from 'lucide-react';
 import { RESUME_DATA } from '../data/portfolioData';
 import { HeroParticles } from './HeroParticles';
+import { HeroAurora } from './HeroAurora';
 
 interface HeroProps {
   onContactClick: () => void;
@@ -19,6 +20,9 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, lang }) => {
         {/* Directional scrims keeping left typography crisp while showcasing the sharp Manhattan skyline */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#060b14] via-transparent to-[#040914]/15" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#040914]/78 via-[#040914]/32 to-transparent" />
+
+        {/* Subtle flowing Aurora light-wave ribbons across the twilight sky */}
+        <HeroAurora />
 
         {/* Subtle animated studio particle layer */}
         <HeroParticles />
